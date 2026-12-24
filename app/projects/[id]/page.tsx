@@ -54,7 +54,7 @@ interface Detail {
     created_at: string;
   }[];
   feedbacks: ProjectFeedback[];
-  permissions: { can_manage: boolean; is_admin: boolean };
+  permissions: { can_manage: boolean; is_admin: boolean; public_view_only: boolean };
 }
 
 // 件数付きの折りたたみセクション
@@ -354,7 +354,7 @@ export default function ProjectDetailPage() {
           {deadlineError && <p className="text-xs text-red-700" role="alert">{deadlineError}</p>}
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-5">
+        {!permissions.public_view_only && <div className="flex flex-wrap gap-2 mt-5">
           <button type="button" aria-expanded={composerOpen} aria-controls="feedback-composer"
             onClick={() => setComposerOpen((open) => !open)}
             className={feedbackOpen ? btnPrimary : btnSecondary}
@@ -369,8 +369,8 @@ export default function ProjectDetailPage() {
               </Link>
             </>
           )}
-        </div>
-        {composerOpen && (
+        </div>}
+        {!permissions.public_view_only && composerOpen && (
           <div id="feedback-composer">
             <FeedbackComposer projectId={p.project_id} onPosted={(entry) => updateFeedbacks((entries) => [entry, ...entries])} />
           </div>
@@ -459,6 +459,7 @@ export default function ProjectDetailPage() {
               key={feedback.feedback_id}
               feedback={feedback}
               canDelete={permissions.is_admin}
+              canEdit={!permissions.public_view_only}
               canReply={permissions.can_manage}
               onReplied={(reply) => updateFeedbacks((entries) => entries.map((entry) =>
                 entry.feedback_id === feedback.feedback_id ? { ...entry, ...reply } : entry))}

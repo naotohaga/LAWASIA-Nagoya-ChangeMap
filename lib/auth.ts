@@ -26,8 +26,8 @@ export async function getCurrentUser(): Promise<Actor | null> {
   const store = await cookies();
   const session = store.get(AUTH_COOKIE)?.value;
   const token = adminSessionToken();
-  const admin = token !== null && equalSecret(session, token);
-  if (!admin && process.env.SITE_PASSCODE && session !== GENERAL_ACTOR_ID) return null;
+  const admin = process.env.PUBLIC_VIEW_ONLY !== "1" && token !== null && equalSecret(session, token);
+  if (process.env.PUBLIC_VIEW_ONLY !== "1" && !admin && process.env.SITE_PASSCODE && session !== GENERAL_ACTOR_ID) return null;
 
   const actorId = admin ? ADMIN_ACTOR_ID : GENERAL_ACTOR_ID;
   const role = admin ? "admin" : "general";

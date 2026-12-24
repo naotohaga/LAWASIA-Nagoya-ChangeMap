@@ -4,6 +4,7 @@ import { ADMIN_ACTOR_ID, adminSessionToken, AUTH_COOKIE, equalSecret, GENERAL_AC
 import { jsonError } from "@/lib/api";
 
 export async function POST(req: NextRequest) {
+  if (process.env.PUBLIC_VIEW_ONLY === "1") return jsonError("閲覧専用です", 403);
   const body = await req.json().catch(() => null);
   const mode = body?.mode;
   if (mode !== "general" && mode !== "admin") {

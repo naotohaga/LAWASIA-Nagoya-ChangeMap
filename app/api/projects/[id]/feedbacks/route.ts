@@ -9,6 +9,7 @@ import { FEEDBACK_TYPES, FEEDBACK_VISIBILITIES } from "@/lib/constants";
 
 // 意見の投稿(要件6.3 / 12.3)
 export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  if (process.env.PUBLIC_VIEW_ONLY === "1") return jsonError("閲覧専用です", 403);
   const auth = await requireUser();
   if ("error" in auth) return auth.error;
   const { user } = auth;

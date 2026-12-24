@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { requireUser } from "@/lib/api";
+import { jsonError, requireUser } from "@/lib/api";
 
 // 自分宛の通知一覧
 export async function GET() {
@@ -22,6 +22,7 @@ export async function GET() {
 
 // 既読化: { ids: [...] } または { all: true }
 export async function PATCH(req: NextRequest) {
+  if (process.env.PUBLIC_VIEW_ONLY === "1") return jsonError("閲覧専用です", 403);
   const auth = await requireUser();
   if ("error" in auth) return auth.error;
   const { user } = auth;

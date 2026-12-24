@@ -9,6 +9,7 @@ import type { Feedback, Project } from "@/lib/types";
 
 // 意見の処理(要件7.3: ステータス更新・回答登録・担当者設定・意思決定との関連付け)
 export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  if (process.env.PUBLIC_VIEW_ONLY === "1") return jsonError("閲覧専用です", 403);
   const auth = await requireUser();
   if ("error" in auth) return auth.error;
   const { user } = auth;

@@ -24,6 +24,7 @@ interface Notification {
 export default function Header() {
   const [me, setMe] = useState<Me | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [publicViewOnly, setPublicViewOnly] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unread, setUnread] = useState(0);
   const [bellOpen, setBellOpen] = useState(false);
@@ -46,8 +47,9 @@ export default function Header() {
       const res = await fetch("/api/auth/me");
       const data = await res.json();
       setMe(data.user);
+      setPublicViewOnly(!!data.public_view_only);
       setLoaded(true);
-      if (data.user) loadNotifications();
+      if (data.user && !data.public_view_only) loadNotifications();
     })();
   }, [pathname, loadNotifications]);
 
@@ -113,7 +115,7 @@ export default function Header() {
             </nav>
           </div>
           <div className="flex items-center gap-2">
-            {me && (
+            {me && !publicViewOnly && (
               <div className="relative" ref={bellRef}>
                 <button
                   onClick={() => setBellOpen((v) => !v)}
@@ -163,7 +165,7 @@ export default function Header() {
             {loaded && me && (
               <div className="hidden md:flex items-center gap-2">
                 {displayName && <span className="text-sm text-stone-600">{displayName}</span>}
-                {navLink("/settings", "設定")}
+                {!publicViewOnly && navLink("/settings", "設定")}
               </div>
             )}
             {loaded && !me && pathname !== "/login" && (
@@ -194,7 +196,7 @@ export default function Header() {
             {(me.role === "staff" || me.role === "admin") && navLink("/projects/new", "新規登録")}
             <div className="px-3 py-2 text-xs text-stone-500 flex items-center justify-between">
               {displayName && <span>{displayName}</span>}
-              {navLink("/settings", "設定")}
+              {!publicViewOnly && navLink("/settings", "設定")}
             </div>
           </nav>
         )}

@@ -150,9 +150,10 @@ export function FeedbackComposer({ projectId, onPosted }: {
 
 type FeedbackReply = Pick<ProjectFeedback, "response" | "response_signer_name" | "response_signer_actor_id">;
 
-export function FeedbackEntry({ feedback, canDelete, canReply, onEdited, onReplied, onDeleted }: {
+export function FeedbackEntry({ feedback, canDelete, canEdit, canReply, onEdited, onReplied, onDeleted }: {
   feedback: ProjectFeedback;
   canDelete: boolean;
+  canEdit: boolean;
   canReply: boolean;
   onEdited: (body: string) => void;
   onReplied: (reply: FeedbackReply) => void;
@@ -238,8 +239,8 @@ export function FeedbackEntry({ feedback, canDelete, canReply, onEdited, onRepli
                 className="font-medium text-emerald-700 hover:underline"
                 onClick={() => setReplying((open) => !open)}>回答</button>
             )}
-            <button type="button" disabled={busy} className="font-medium text-stone-700 hover:underline"
-              onClick={() => { setDraft(feedback.body); setError(""); setReplying(false); setEditing(true); }}>編集</button>
+            {canEdit && <button type="button" disabled={busy} className="font-medium text-stone-700 hover:underline"
+              onClick={() => { setDraft(feedback.body); setError(""); setReplying(false); setEditing(true); }}>編集</button>}
             {canDelete && (
               <button type="button" disabled={busy} className="font-medium text-red-700 hover:underline"
                 onClick={() => void change("DELETE")}>削除</button>

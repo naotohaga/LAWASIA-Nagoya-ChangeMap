@@ -84,7 +84,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     impacts,
     updates,
     feedbacks,
-    permissions: { can_manage: canManageProject(user, project), is_admin: isAdmin(user) },
+    permissions: { can_manage: canManageProject(user, project), is_admin: isAdmin(user), public_view_only: process.env.PUBLIC_VIEW_ONLY === "1" },
   });
 }
 

@@ -16,6 +16,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (process.env.PUBLIC_VIEW_ONLY === "1") return jsonError("閲覧専用です", 403);
   const auth = await requireUser();
   if ("error" in auth) return auth.error;
   const payload = await req.json().catch(() => null);
