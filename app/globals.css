@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body {
+  background: #f2f0e9;
+  color: #292524;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo,
+    "Yu Gothic UI", system-ui, sans-serif;
+}
